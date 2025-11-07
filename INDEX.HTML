@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Responsive Portfolio</title>
+  <meta name="description" content="Simple responsive portfolio with adaptive grid layout" />
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #9aa7b2;
+      --accent: #7dd3fc;
+      --glass: rgba(255,255,255,0.04);
+      --max-width: 1200px;
+      --gap: 1rem;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg),#071021 140%);
+      color:#e6eef3;
+      -webkit-font-smoothing:antialiased;
+      padding:2rem 1rem;
+      display:flex;
+      justify-content:center;
+    }
+    .wrap{width:100%;max-width:var(--max-width)}
+    header{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
+    .brand{display:flex;gap:.75rem;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;color:#002335;font-weight:700}
+    h1{font-size:1.125rem;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:.95rem}
+    .controls{display:flex;gap:.5rem;align-items:center}
+    .btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:.45rem .7rem;border-radius:8px;color:inherit;cursor:pointer}
+    .btn:active{transform:translateY(1px)}
+    .hero{display:flex;align-items:center;justify-content:space-between;padding:1rem;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:12px;margin-bottom:1rem}
+    .hero .intro{max-width:55%}
+    .hero h2{margin:.25rem 0 0;font-size:1.3rem}
+    .hero p{margin:.25rem 0 0;color:var(--muted)}
+    .grid{display:grid;gap:var(--gap);grid-template-columns:repeat(1,1fr)}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.015),transparent);border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);display:flex;flex-direction:column}
+    .thumb{aspect-ratio:16/10;background:#081225;display:block}
+    .card .content{padding:0.75rem 0.9rem}
+    .meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+    .title{font-weight:600}
+    .tags{color:var(--muted);font-size:.85rem}
+    .desc{color:var(--muted);font-size:.92rem;margin-top:.45rem}
+    @media(min-width:520px){.grid{grid-template-columns:repeat(2,1fr)}.hero .intro{max-width:60%}}
+    @media(min-width:880px){.grid{grid-template-columns:repeat(3,1fr)}.hero .intro{max-width:50%}}
+    @media(min-width:1180px){.grid{grid-template-columns:repeat(4,1fr)}}
+    .featured{grid-column:span 1}
+    @media(min-width:880px){.featured{grid-column:span 2}}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:60;padding:2rem}
+    .modal.open{display:flex}
+    .modal .box{max-width:1000px;width:100%;background:var(--card);padding:1rem;border-radius:12px}
+    .modal img{width:100%;height:auto;border-radius:8px}
+    .modal .meta{margin-top:.6rem}
+    footer{margin-top:1rem;color:var(--muted);font-size:.9rem;text-align:center}
+    a.link{color:var(--accent);text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">PF</div>
+        <div>
+          <h1>My Portfolio</h1>
+          <p class="lead">Designer • Frontend dev • Visual storyteller</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="filterAll">All</button>
+        <button class="btn" id="filterDesign">Design</button>
+        <button class="btn" id="filterCode">Code</button>
+        <button class="btn" id="filterPhoto">Photo</button>
+      </div>
+    </header>
+    <section class="hero card">
+      <div class="intro">
+        <h2>Selected projects — clean, responsive, and pixel-aware</h2>
+        <p>Hover any item for details or click to open a full preview. Resize your browser to see the adaptive grid.</p>
+      </div>
+      <div style="min-width:180px;text-align:right">
+        <div style="font-weight:600">Available for hire</div>
+        <div style="color:var(--muted);font-size:.95rem">Email: <a class="link" href="mailto:hello@example.com">hello@example.com</a></div>
+      </div>
+    </section>
+    <main class="grid" id="portfolioGrid">
+      <article class="card featured" data-type="design">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1607083206968-13611e9b4e1d?auto=format&fit=crop&w=1200&q=80" alt="Landing Concept" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="content">
+          <div class="meta"><div class="title">Project One — Landing Concept</div><div class="tags">Design</div></div>
+          <div class="desc">A modern landing page concept exploring bold typography and modular cards.</div>
+        </div>
+      </article>
+      <article class="card" data-type="code">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Interactive Dashboard" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="content"><div class="meta"><div class="title">Interactive Dashboard</div><div class="tags">Code</div></div><div class="desc">Built with vanilla JS and accessible controls. Charts, filters and CSV export.</div></div>
+      </article>
+      <article class="card" data-type="photo">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Cityscape — Night Series" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="content"><div class="meta"><div class="title">Cityscape — Night Series</div><div class="tags">Photo</div></div><div class="desc">A set of long-exposure city photos exploring light trails and reflections.</div></div>
+      </article>
+      <article class="card" data-type="design">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1581291519195-ef11498d1cf5?auto=format&fit=crop&w=800&q=80" alt="Brand Refresh" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="content"><div class="meta"><div class="title">Brand Refresh</div><div class="tags">Design</div></div><div class="desc">Identity exploration — mark, color system, and usage guidelines.</div></div>
+      </article>
+      <article class="card" data-type="code">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1593642634443-44adaa06623a?auto=format&fit=crop&w=800&q=80" alt="Mini E‑commerce" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="content"><div class="meta"><div class="title">Mini E‑commerce</div><div class="tags">Code</div></div><div class="desc">Lightweight shop prototype with cart and localStorage persistence.</div></div>
+      </article>
+      <article class="card" data-type="photo">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1504208434309-cb69f4fe52b0?auto=format&fit=crop&w=800&q=80" alt="Product Closeups" style="width:100%;height:100%;object-fit:cover"></div>
+        <div class="content"><div class="meta"><div class="title">Product Closeups</div><div class="tags">Photo</div></div><div class="desc">Clean product shots for an online catalog — natural light and simple styling.</div></div>
+      </article>
+    </main>
+    <footer>Tip: Replace Unsplash links with your own optimized JPG/WEBP images for faster load times.</footer>
+    <div class="modal" id="lightbox">
+      <div class="box">
+        <img id="lightboxImg" src="" alt="Preview">
+        <div class="meta"><div id="lightboxTitle" style="font-weight:600"></div><div id="lightboxTags" style="color:var(--muted);margin-top:.25rem"></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const grid = document.getElementById('portfolioGrid')
+    const items = Array.from(grid.querySelectorAll('.card'))
+    const filters = {filterAll:()=>showAll(),filterDesign:()=>filterType('design'),filterCode:()=>filterType('code'),filterPhoto:()=>filterType('photo')}
+    Object.keys(filters).forEach(id=>{const btn=document.getElementById(id);if(btn)btn.addEventListener('click',filters[id])})
+    function showAll(){items.forEach(i=>i.style.display='flex')}
+    function filterType(t){items.forEach(i=>i.style.display=i.dataset.type===t?'flex':'none')}
+    const lightbox=document.getElementById('lightbox');const lbImg=document.getElementById('lightboxImg');const lbTitle=document.getElementById('lightboxTitle');const lbTags=document.getElementById('lightboxTags');
+    items.forEach(card=>{card.addEventListener('click',()=>{const img=card.querySelector('img');if(!img)return;lbImg.src=img.src;lbTitle.textContent=card.querySelector('.title').textContent;lbTags.textContent=card.dataset.type;lightbox.classList.add('open')})})
+    lightbox.addEventListener('click',e=>{if(e.target===lightbox||e.target.closest('.box')===null)lightbox.classList.remove('open')})
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')lightbox.classList.remove('open')})
+  </script>
+</body>
+</html>
